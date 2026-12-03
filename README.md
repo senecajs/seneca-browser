@@ -82,16 +82,16 @@ The [Senecajs org](https://github.com/senecajs/) encourages open participation. 
 
 ### Running tests
 
-The tests load the built bundle, `seneca-browser.js`, in Node.js. Build it
-first:
+The tests load the built bundle, `seneca-browser.js`, in Node.js. The
+bundle is build output and is not in git, so build it first:
 
 ```sh
 npm run build
 npm test
 ```
 
-`npm run smoke` starts a server on port 8181 with a page for a manual test
-in a real browser.
+`npm run smoke` also needs the built bundle. It starts a server on port
+8181 with a page for a manual test in a real browser.
 
 ## Background
 

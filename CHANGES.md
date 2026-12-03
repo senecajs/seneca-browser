@@ -31,6 +31,10 @@ history.
   are removed: `seneca` 3, the `seneca4` alias of 4.0.0-rc4,
   `seneca-entity`, `seneca-promisify`, `jest`, `tinyify`, `uglifyify`,
   `browserify-fs`, `browserify-header`, `timers` and `util.promisify`.
+* The bundle `seneca-browser.js` is no longer committed to git. It is
+  build output: `npm run build` writes it, and the release workflow
+  builds it before it packs the package. The package still contains it,
+  and `main` still points to it.
 * Tests: real tests replace the empty one, on `node:test`. They load the
   built bundle in Node.js and cover local actions, `ready`, errors,
   `debounce$`, the deprecation regression, and the `browser` client
