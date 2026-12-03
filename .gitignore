@@ -65,4 +65,6 @@ package-lock.json
 yarn.lock
 
 
+# Build output of `npm run build`, built again for each release.
+seneca-browser.js
 seneca-browser.js.tmp*
