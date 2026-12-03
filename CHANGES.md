@@ -22,15 +22,26 @@ history.
 * The `browser` plugin is defined with `define` instead of the deprecated
   `init` (D4), so the bundle itself causes no deprecation notice.
 * `Seneca.browser.version` is the package version (it said `7.1.0`).
-* The bundle uses ES2022 syntax, as Seneca 4 does: class fields, optional
-  chaining and nullish coalescing. It needs a browser from 2021 or later.
+* The bundle needs a browser from 2021 or later: Chrome or Edge 88,
+  Firefox 85, Safari 14.1, or later. It uses ES2022 class fields, as
+  Seneca 4 does. The build rewrites newer syntax for these browsers.
 * Node.js 24 or later for development (`engines.node` `>=24`).
-* Build: the `build` script declares what it uses (`@browserify/uglifyify`
-  and `browser-pack-flat`). `browser-pack-flat` parses at ECMAScript 2020,
-  so that it accepts the Seneca 4 code. Unused development dependencies
-  are removed: `seneca` 3, the `seneca4` alias of 4.0.0-rc4,
-  `seneca-entity`, `seneca-promisify`, `jest`, `tinyify`, `uglifyify`,
-  `browserify-fs`, `browserify-header`, `timers` and `util.promisify`.
+* Build: unused development dependencies are removed: `seneca` 3, the
+  `seneca4` alias of 4.0.0-rc4, `seneca-entity`, `seneca-promisify`,
+  `jest`, `tinyify`, `uglifyify`, `browserify-fs`, `browserify-header`,
+  `timers` and `util.promisify`.
+* Build: esbuild builds the bundle, instead of browserify. Seneca 4 uses
+  `@tabnas/jsonic`, which browserify 17 cannot bundle: it loads subpaths
+  of `@tabnas/parser` that only the `exports` field of its package.json
+  defines, and `@tabnas/parser` uses class static blocks (ES2022). The
+  build script is `build.js`. The bundle gets the same browser versions
+  of the Node.js built-in modules as before (`util`, `events`, `path`,
+  `timers` and the `process` shim), from development dependencies. It
+  also has its own `Object.hasOwn`, which Seneca uses and some browsers
+  from 2021 lack. The bundle still defines the global `Seneca`, and also
+  works as a CommonJS or AMD module. `browserify`, `browser-pack-flat`,
+  `@browserify/uglifyify` and the `browserify-prod` and `browserify-test`
+  scripts are removed.
 * The bundle `seneca-browser.js` is no longer committed to git. It is
   build output: `npm run build` writes it, and the release workflow
   builds it before it packs the package. The package still contains it,

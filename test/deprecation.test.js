@@ -1,7 +1,7 @@
 /* Copyright (c) Richard Rodger 2019-2026, MIT license. */
 
 // Regression test: Seneca reports deprecations with process.emitWarning,
-// which the browserify process shim inside the BUILT bundle lacks. Without
+// which the process shim inside the BUILT bundle lacks. Without
 // the shim of seneca-browser-src.js, a deprecated call throws a TypeError.
 // Seneca reports each deprecation once per process, so this file runs in
 // its own process (node --test runs each file in a separate process).

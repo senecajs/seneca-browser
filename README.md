@@ -19,11 +19,13 @@ npm install @seneca/browser
 
 The package is a browser bundle, `seneca-browser.js`, that embeds
 Seneca 4.0.0. It exports the Seneca factory as the global `Seneca` (or as
-a UMD module). It has no peer dependency: do not install `seneca` next to
-it for the browser. Up to 7.x the package was named `seneca-browser`.
+a CommonJS or AMD module). It has no peer dependency: do not install
+`seneca` next to it for the browser. Up to 7.x the package was named
+`seneca-browser`.
 
-The bundle uses ES2022 syntax (class fields, optional chaining), so it
-needs a browser from 2021 or later.
+The bundle needs a browser from 2021 or later: Chrome or Edge 88,
+Firefox 85, Safari 14.1, or later. It uses ES2022 class fields. The build
+rewrites newer syntax, such as class static blocks, for these browsers.
 
 ## Quick Example
 
@@ -79,6 +81,15 @@ See [source](https://github.com/senecajs/seneca-browser) for API details.
 ## Contributing
 
 The [Senecajs org](https://github.com/senecajs/) encourages open participation. If you feel you can help in any way, be it with documentation, examples, extra testing, or new features please get in touch.
+
+### Building
+
+`npm run build` writes the bundle `seneca-browser.js` with
+[esbuild](https://esbuild.github.io). The build script, `build.js`,
+bundles `seneca-browser-src.js` with Seneca and its dependencies. Seneca
+uses some Node.js built-in modules. The bundle has browser versions of
+them, from the development dependencies `util`, `events`,
+`path-browserify`, `timers-browserify` and `process`.
 
 ### Running tests
 
