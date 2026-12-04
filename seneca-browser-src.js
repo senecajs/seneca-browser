@@ -1,8 +1,8 @@
 /* Copyright (c) Richard Rodger 2019-2026, MIT license. */
 
 // Seneca reports deprecations with process.emitWarning. The process shim
-// that browserify puts in the bundle (process/browser.js) has no
-// emitWarning, so a deprecation would throw a TypeError inside the bundle.
+// that the build puts in the bundle (process/browser.js, see build.js) has
+// no emitWarning, so a deprecation would throw a TypeError inside the bundle.
 // Give the shim an emitWarning that writes to console.warn, before Seneca
 // is loaded, so that deprecations stay visible and are never fatal.
 // Node.js has its own.
