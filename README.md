@@ -93,8 +93,10 @@ them, from the development dependencies `util`, `events`,
 
 ### Running tests
 
-The tests load the built bundle, `seneca-browser.js`, in Node.js. The
-bundle is build output and is not in git, so build it first:
+The tests run on the Node.js test runner (`node:test`) with
+`node:assert/strict`, on Node.js 24 or later (`.nvmrc` selects 24). They
+load the built bundle, `seneca-browser.js`, in Node.js. The bundle is
+build output and is not in git, so build it first:
 
 ```sh
 npm run build

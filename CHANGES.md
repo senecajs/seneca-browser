@@ -57,3 +57,6 @@ history.
 * Not tested: no test runs in a real browser. The tests run the bundle in
   Node.js, with the global `fetch` of Node.js. The manual page of
   `npm run smoke` was not run in a browser for this release.
+* The tests use `node:assert/strict` instead of the loose `node:assert`.
+  No expected value changed. The 14 tests are the same. The repository
+  has an `.nvmrc` that selects Node.js 24.
