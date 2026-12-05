@@ -6,7 +6,7 @@
 // its messages with the global fetch of Node.js.
 
 const { test, before, after } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Express = require('express')
 const SenecaNode = require('seneca')

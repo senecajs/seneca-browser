@@ -7,7 +7,7 @@
 // its own process (node --test runs each file in a separate process).
 
 const { test } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Seneca = require('../seneca-browser.js')
 

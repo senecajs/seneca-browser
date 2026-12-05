@@ -4,7 +4,7 @@
 // `npm run build` first to test changes to seneca-browser-src.js.
 
 const { test } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Pkg = require('../package.json')
 const Seneca = require('../seneca-browser.js')

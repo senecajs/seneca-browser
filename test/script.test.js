@@ -6,7 +6,7 @@
 // module, Buffer, global). No real browser runs here.
 
 const { test } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 const Fs = require('node:fs')
 const Path = require('node:path')
 const Vm = require('node:vm')
